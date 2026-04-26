@@ -1,0 +1,14 @@
+.DS_Store
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local runtime data. The SQLite database can contain private bookmark data.
+data/*.sqlite3
+data/*.sqlite3-*
+
+# Chrome bookmark exports can contain private browsing and work links.
+bookmarks*.html
+bookmarks_export.html
+

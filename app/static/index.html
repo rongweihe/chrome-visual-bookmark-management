@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Chrome Visual Bookmark Management</title>
+    <link rel="stylesheet" href="/static/css/app.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark">B</span>
+          <div>
+            <strong>Visual Bookmarks</strong>
+            <span>Chrome 书签管理</span>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <a class="button" href="https://github.com/rongweihe" target="_blank" rel="noreferrer">联系作者</a>
+          <label class="file-button">
+            导入
+            <input id="importFile" type="file" accept=".html,text/html">
+          </label>
+          <a class="button button-primary" href="/api/export">导出</a>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <aside class="sidebar">
+          <div class="sidebar-head">
+            <h2>目录</h2>
+            <button id="newRootFolderBtn" class="icon-button" title="新建顶层文件夹">+</button>
+          </div>
+          <div id="folderTree" class="folder-tree"></div>
+        </aside>
+
+        <div
+          id="sidebarResizer"
+          class="sidebar-resizer"
+          role="separator"
+          aria-label="调整目录栏宽度"
+          aria-orientation="vertical"
+          title="拖动调整目录栏宽度，双击恢复默认"
+          tabindex="0"
+        ></div>
+
+        <section class="content">
+          <div class="content-toolbar">
+            <div>
+              <p id="crumbs" class="crumbs">全部书签</p>
+              <h1 id="currentTitle">全部书签</h1>
+            </div>
+            <div class="toolbar-controls">
+              <input id="searchInput" class="search-input" type="search" placeholder="搜索标题或 URL">
+              <button id="currentFolderEditBtn" class="button" hidden>编辑文件夹</button>
+              <button id="currentFolderDeleteBtn" class="button button-danger" hidden>删除文件夹</button>
+              <button id="newFolderBtn" class="button">新建文件夹</button>
+              <button id="newBookmarkBtn" class="button button-primary">新建书签</button>
+            </div>
+          </div>
+
+          <div id="status" class="status" hidden></div>
+          <div id="contentList" class="content-list"></div>
+        </section>
+      </main>
+    </div>
+
+    <dialog id="nodeDialog" class="dialog">
+      <form id="nodeForm" method="dialog">
+        <header>
+          <h2 id="dialogTitle">编辑</h2>
+          <button id="dialogCloseBtn" class="icon-button" type="button" title="关闭">×</button>
+        </header>
+        <input id="dialogMode" type="hidden">
+        <input id="dialogNodeId" type="hidden">
+        <label>
+          标题
+          <input id="dialogTitleInput" required>
+        </label>
+        <label id="urlField">
+          URL
+          <input id="dialogUrlInput" type="url">
+        </label>
+        <footer>
+          <button id="dialogCancelBtn" class="button" type="button">取消</button>
+          <button class="button button-primary" type="submit">保存</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <script src="/static/js/app.js"></script>
+  </body>
+</html>
